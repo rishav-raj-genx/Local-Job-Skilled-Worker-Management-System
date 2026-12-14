@@ -74,11 +74,12 @@ The application comes pre-configured with realistic demo accounts across all thr
 | Role | Email | Password | Details |
 |---|---|---|---|
 | **Admin** | `admin` (or `admin@workerhub.com`) | `123456` | Full access to verifications, complaints, and analytics |
-| **Worker (Verified)** | `rajesh.electrician@workerhub.com` | `Worker@123` | Electrician & AC Repair, New Delhi (7 yrs exp, 5.0★) |
-| **Worker (Verified)** | `mohit.plumber@workerhub.com` | `Worker@123` | Plumber & Cleaner, Noida (5 yrs exp, 4.0★) |
-| **Worker (Pending)** | `suresh.painter@workerhub.com` | `Worker@123` | Painter & Mason, Ghaziabad (Pending admin verification) |
-| **Customer** | `amit.sharma@gmail.com` | `Customer@123` | Active customer with completed and active jobs |
-| **Customer** | `priya.patel@gmail.com` | `Customer@123` | Customer with scheduled AC repair requests |
+| **Worker (Verified)** | `rajesh@workerhub.com` | `123456` | Electrician & AC Repair, New Delhi (7 yrs exp) |
+| **Worker (Verified)** | `mohit@workerhub.com` | `123456` | Plumber & Cleaner, Noida (5 yrs exp) |
+| **Worker (Verified)** | `anil@workerhub.com` | `123456` | Carpenter & Painter, Gurgaon (8 yrs exp) |
+| **Worker (Pending)** | `suresh@workerhub.com` | `123456` | Painter & Mason, Ghaziabad (Pending admin verification) |
+| **Customer** | `raj@gmail.com` | `123456` | Active customer with completed and active jobs |
+| **Customer** | `priya@gmail.com` | `123456` | Customer with scheduled AC repair requests |
 
 ---
 
@@ -177,8 +178,8 @@ Class_Hackathon/
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone <repository-url>
-cd Class_Hackathon
+git clone https://github.com/rishav-raj-genx/Local-Job-Skilled-Worker-Management-System.git
+cd Local-Job-Skilled-Worker-Management-System
 pnpm install
 ```
 
@@ -193,7 +194,7 @@ Your `.env` file should contain:
 PORT=3000
 NODE_ENV=development
 MONGODB_URI=mongodb://127.0.0.1:27017/skilled_workers
-JWT_SECRET=hackathon_super_secret_jwt_key_ps7_skilled_workers_2026
+JWT_SECRET=your_random_hex_secret
 ```
 
 > **Note on Zero-Config Local Development**: If you do not have a local MongoDB daemon running, the application will automatically initialize an in-memory MongoDB instance (`mongodb-memory-server`) during local development. If you provide a **MongoDB Atlas** connection string, it connects directly to Atlas.

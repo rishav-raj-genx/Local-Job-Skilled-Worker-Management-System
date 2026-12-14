@@ -1,7 +1,17 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'hackathon_super_secret_jwt_key_ps7_skilled_workers_2026';
+function resolveJwtSecret() {
+  const configured = process.env.JWT_SECRET?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable must be configured in production.');
+  }
+  return crypto.randomBytes(32).toString('hex');
+}
+
+const JWT_SECRET = resolveJwtSecret();
 
 // Middleware to resolve user from JWT cookie and make available in views
 const resolveUser = async (req, res, next) => {

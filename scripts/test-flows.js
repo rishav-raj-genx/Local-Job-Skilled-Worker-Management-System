@@ -170,7 +170,7 @@ async function runTests() {
     assert(searchHtml.includes('Rajesh Sharma'), 'Search returns seeded Electrician worker from MongoDB');
 
     // Fetch seeded worker for booking test
-    const worker = await User.findOne({ email: 'rajesh.electrician@workerhub.com' });
+    const worker = await User.findOne({ email: 'rajesh@workerhub.com' });
     assert(!!worker, 'Seeded worker Rajesh found in DB');
 
     // 2.5 View Worker Profile
@@ -203,8 +203,8 @@ async function runTests() {
 
     // 3.1 Worker Login
     const workerLoginRes = await workerClient.post('/auth/login', {
-      email: 'rajesh.electrician@workerhub.com',
-      password: 'Worker@123'
+      email: 'rajesh@workerhub.com',
+      password: '123456'
     });
     assert(
       workerLoginRes.status === 302 && workerLoginRes.headers.get('location') === '/worker/dashboard',
@@ -314,7 +314,7 @@ async function runTests() {
     assert(adminDashHtml.includes('Platform Rating Distribution'), 'Dashboard contains platform rating distribution metrics');
 
     // 6.3 Worker Verification Queue & Status Update
-    const pendingWorker = await User.findOne({ email: 'suresh.painter@workerhub.com' });
+    const pendingWorker = await User.findOne({ email: 'suresh@workerhub.com' });
     assert(pendingWorker && pendingWorker.verificationStatus === 'Pending', 'Seeded worker Suresh is pending verification');
 
     const verifyRes = await adminClient.post(`/admin/workers/${pendingWorker._id}/verify`, {
